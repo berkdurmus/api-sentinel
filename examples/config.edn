@@ -1,0 +1,34 @@
+{;; API Configuration
+ :api {:base-url "https://petstore.example.com/api/v1"
+       :timeout 30000
+       :follow-redirects? true
+       :headers {"X-API-Key" "your-api-key-here"
+                 "User-Agent" "API-Sentinel/1.0"}}
+ 
+ ;; Test Execution Configuration
+ :test {:parallel true
+        :max-threads 10
+        :retry-on-failure true
+        :retry {:max-retries 3
+                :initial-delay 1000
+                :max-delay 30000
+                :multiplier 2}}
+ 
+ ;; Test Generation Configuration
+ :generation {:strategy :comprehensive
+              :test-types [:valid :invalid :boundary :null]
+              :num-cases-per-type 5
+              :max-examples 100
+              :seed 42}
+ 
+ ;; Reporting Configuration
+ :reporting {:formats [:console :json :html]
+             :verbose false
+             :output-dir "./test-reports"
+             :include-request-details true
+             :include-response-body false}
+ 
+ ;; Validation Configuration
+ :validation {:strict false
+              :warn-on-missing-examples true
+              :check-response-schemas true}}
